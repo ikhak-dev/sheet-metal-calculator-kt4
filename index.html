@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Калькулятор листового металла</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <main class="calculator">
+        <header>
+            <h1>Калькулятор листового металла</h1>
+            <p>Посчитайте примерный вес и стоимость стального листа.</p>
+        </header>
+
+        <div class="layout">
+            <form id="sheet-form" class="panel" novalidate>
+                <h2>Параметры листа</h2>
+                <div class="fields">
+                    <label>Длина, мм
+                        <input name="length" inputmode="decimal" value="1000" required>
+                    </label>
+                    <label>Ширина, мм
+                        <input name="width" inputmode="decimal" value="500" required>
+                    </label>
+                    <label>Толщина, мм
+                        <input name="thickness" inputmode="decimal" value="2" required>
+                    </label>
+                    <label>Цена за кг, ₽
+                        <input name="price" inputmode="decimal" value="120" required>
+                    </label>
+                </div>
+                <button type="submit">Рассчитать</button>
+                <p id="error" class="error" role="alert" hidden></p>
+            </form>
+
+            <section class="panel result" aria-labelledby="result-title">
+                <h2 id="result-title">Результат</h2>
+                <dl class="totals" aria-live="polite" aria-atomic="true">
+                    <div>
+                        <dt>Масса листа</dt>
+                        <dd id="mass">—</dd>
+                    </div>
+                    <div>
+                        <dt>Стоимость листа</dt>
+                        <dd id="cost">—</dd>
+                    </div>
+                </dl>
+                <p class="note">Плотность стали принята равной 7 850 кг/м³.</p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

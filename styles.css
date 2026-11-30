@@ -1,0 +1,83 @@
+:root {
+    color-scheme: light;
+    font: 100%/1.5 "Segoe UI", Arial, sans-serif;
+    color: #172a3c;
+    background: #edf2f6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.calculator {
+    width: min(100% - 2rem, 55rem);
+    margin: clamp(2rem, 8vw, 6rem) auto;
+}
+
+header { margin-bottom: 1.75rem; }
+header p { color: #41576b; margin: .5rem 0 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; margin: 0; }
+h2 { font-size: 1.125rem; margin: 0 0 1.1rem; }
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.panel {
+    padding: clamp(1rem, 4vw, 1.6rem);
+    background: #fff;
+    border: 1px solid #cbd6e0;
+    border-radius: .75rem;
+}
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label { display: grid; gap: .35rem; font-size: .9375rem; font-weight: 600; }
+input, button { font: inherit; }
+
+input {
+    width: 100%;
+    padding: .65rem .75rem;
+    color: inherit;
+    background: #f7fafc;
+    border: 1px solid #7d93a7;
+    border-radius: .4rem;
+}
+
+input:focus-visible, button:focus-visible {
+    outline: 2px solid #235fa2;
+    outline-offset: 3px;
+}
+
+input[aria-invalid="true"] { border-color: #b1353a; }
+
+button {
+    margin-top: 1.25rem;
+    min-height: 2.75rem;
+    padding: .55rem 1rem;
+    border: 0;
+    border-radius: .4rem;
+    background: #155383;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: #103f65; }
+.error { margin: .75rem 0 0; color: #9d232d; }
+.result { border-top: 4px solid #155383; }
+.totals { margin: 0; }
+.totals div { padding: .7rem 0; border-top: 1px solid #d6e0e8; }
+.totals dt, .note { color: #41576b; }
+.totals dd { margin: .2rem 0 0; font-size: clamp(1.4rem, 4vw, 1.85rem); font-weight: 700; overflow-wrap: anywhere; }
+.note { margin: .75rem 0 0; font-size: .9375rem; }
+
+@media (max-width: 42rem) {
+    .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 22rem) {
+    .fields { grid-template-columns: 1fr; }
+    button { width: 100%; }
+}
