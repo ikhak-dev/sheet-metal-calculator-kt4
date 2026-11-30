@@ -160,6 +160,7 @@ button:hover { background: #305346; }
 }
 
 .summary-group { padding: .9rem clamp(1rem, 4vw, 1.8rem) 1.05rem; }
+.summary-group + .summary-group { border-inline-start: 1px solid #c4b383; }
 .summary-group h2 { margin-bottom: .45rem; color: #473b27; }
 .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 0; }
 .totals dt { color: #584c37; font-size: .9375rem; }
@@ -168,4 +169,9 @@ button:hover { background: #305346; }
 @media (max-width: 39rem) {
     .worksheet { grid-template-columns: 1fr; }
     .blueprint { min-height: 17rem; }
+}
+
+@media (max-width: 36rem) {
+    .summary { grid-template-columns: 1fr; }
+    .summary-group + .summary-group { border-inline-start: 0; border-top: 1px solid #c4b383; }
 }

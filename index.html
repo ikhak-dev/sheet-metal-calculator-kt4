@@ -38,6 +38,11 @@
                         <input name="price" inputmode="decimal" value="120" required>
                         <span class="unit">₽</span>
                     </label>
+                    <label class="field">
+                        <span>Количество листов</span>
+                        <input name="quantity" inputmode="numeric" value="1" required>
+                        <span class="unit">шт.</span>
+                    </label>
                 </div>
                 <button type="submit">Рассчитать</button>
                 <p id="error" class="error" role="alert" hidden></p>
@@ -69,6 +74,19 @@
                     <div>
                         <dt>Стоимость</dt>
                         <dd id="cost">-</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="summary-group">
+                <h2>Итого за партию</h2>
+                <dl class="totals">
+                    <div>
+                        <dt>Масса</dt>
+                        <dd id="batch-mass">—</dd>
+                    </div>
+                    <div>
+                        <dt>Стоимость</dt>
+                        <dd id="batch-cost">—</dd>
                     </div>
                 </dl>
             </div>
