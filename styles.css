@@ -17,6 +17,7 @@ header { margin-bottom: 1.75rem; }
 header p { color: #41576b; margin: .5rem 0 0; }
 h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; margin: 0; }
 h2 { font-size: 1.125rem; margin: 0 0 1.1rem; }
+h3 { font-size: 1rem; margin: .85rem 0 .45rem; }
 
 .layout {
     display: grid;

@@ -11,7 +11,7 @@
     <main class="calculator">
         <header>
             <h1>Калькулятор листового металла</h1>
-            <p>Посчитайте примерный вес и стоимость стального листа.</p>
+            <p>Посчитайте примерный вес и стоимость стальных листов.</p>
         </header>
 
         <div class="layout">
@@ -30,6 +30,9 @@
                     <label>Цена за кг, ₽
                         <input name="price" inputmode="decimal" value="120" required>
                     </label>
+                    <label>Количество листов, шт.
+                        <input name="quantity" inputmode="numeric" value="1" required>
+                    </label>
                 </div>
                 <button type="submit">Рассчитать</button>
                 <p id="error" class="error" role="alert" hidden></p>
@@ -37,16 +40,29 @@
 
             <section class="panel result" aria-labelledby="result-title">
                 <h2 id="result-title">Результат</h2>
-                <dl class="totals" aria-live="polite" aria-atomic="true">
-                    <div>
-                        <dt>Масса листа</dt>
-                        <dd id="mass">—</dd>
-                    </div>
-                    <div>
-                        <dt>Стоимость листа</dt>
-                        <dd id="cost">—</dd>
-                    </div>
-                </dl>
+                <div aria-live="polite" aria-atomic="true">
+                    <dl class="totals">
+                        <div>
+                            <dt>Масса листа</dt>
+                            <dd id="mass">—</dd>
+                        </div>
+                        <div>
+                            <dt>Стоимость листа</dt>
+                            <dd id="cost">—</dd>
+                        </div>
+                    </dl>
+                    <h3>Вся партия</h3>
+                    <dl class="totals">
+                        <div>
+                            <dt>Общая масса</dt>
+                            <dd id="batch-mass">—</dd>
+                        </div>
+                        <div>
+                            <dt>Общая стоимость</dt>
+                            <dd id="batch-cost">—</dd>
+                        </div>
+                    </dl>
+                </div>
                 <p class="note">Плотность стали принята равной 7 850 кг/м³.</p>
             </section>
         </div>
