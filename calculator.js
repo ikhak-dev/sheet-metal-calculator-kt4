@@ -39,11 +39,11 @@ function updateResult() {
     const values = {};
     const fields = ["length", "width", "thickness", "price"];
 
-    const quantityField = form.elements.quantity;
-    for (const name of [...fields, "quantity"]) form.elements[name].removeAttribute("aria-invalid");
+    const quantityField = form.elements.namedItem("quantity");
+    for (const name of [...fields, "quantity"]) form.elements.namedItem(name).removeAttribute("aria-invalid");
 
     for (const name of fields) {
-        const field = form.elements[name];
+        const field = form.elements.namedItem(name);
         const value = readDecimal(field.value);
         if (!Number.isFinite(value) || (name !== "price" && value <= 0)) {
             const message = name === "price"
