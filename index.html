@@ -3,53 +3,76 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Калькулятор листового металла</title>
+    <title>Расчёт стального листа</title>
     <link rel="stylesheet" href="styles.css">
     <script src="calculator.js" defer></script>
 </head>
 <body>
     <main class="calculator">
-        <header>
-            <h1>Калькулятор листового металла</h1>
-            <p>Посчитайте примерный вес и стоимость стального листа.</p>
+        <header class="masthead">
+            <h1>Расчёт стального листа</h1>
+            <p>Плотность стали <strong>7 850 кг/м³</strong></p>
         </header>
 
-        <div class="layout">
-            <form id="sheet-form" class="panel" novalidate>
-                <h2>Параметры листа</h2>
+        <div class="worksheet">
+            <form id="sheet-form" novalidate>
+                <h2>Размеры и цена</h2>
                 <div class="fields">
-                    <label>Длина, мм
+                    <label class="field">
+                        <span>Длина</span>
                         <input name="length" inputmode="decimal" value="1000" required>
+                        <span class="unit">мм</span>
                     </label>
-                    <label>Ширина, мм
+                    <label class="field">
+                        <span>Ширина</span>
                         <input name="width" inputmode="decimal" value="500" required>
+                        <span class="unit">мм</span>
                     </label>
-                    <label>Толщина, мм
+                    <label class="field">
+                        <span>Толщина</span>
                         <input name="thickness" inputmode="decimal" value="2" required>
+                        <span class="unit">мм</span>
                     </label>
-                    <label>Цена за кг, ₽
+                    <label class="field">
+                        <span>Цена за кг</span>
                         <input name="price" inputmode="decimal" value="120" required>
+                        <span class="unit">₽</span>
                     </label>
                 </div>
                 <button type="submit">Рассчитать</button>
                 <p id="error" class="error" role="alert" hidden></p>
             </form>
 
-            <section class="panel result" aria-labelledby="result-title">
-                <h2 id="result-title">Результат</h2>
-                <dl class="totals" aria-live="polite" aria-atomic="true">
+            <figure class="blueprint" id="sheet-drawing">
+                <figcaption>Эскиз листа</figcaption>
+                <div class="draft" aria-hidden="true">
+                    <div class="plate">
+                        <div class="dimension dimension-x"><span id="drawing-length">—</span></div>
+                        <div class="dimension dimension-y"><span id="drawing-width">—</span></div>
+                    </div>
+                </div>
+                <div class="section-view" aria-hidden="true">
+                    <span class="section-line"></span>
+                    <span>Толщина <strong id="drawing-thickness">—</strong></span>
+                </div>
+            </figure>
+        </div>
+
+        <section class="summary" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true">
+            <div class="summary-group">
+                <h2>Итого за лист</h2>
+                <dl class="totals">
                     <div>
-                        <dt>Масса листа</dt>
+                        <dt>Масса</dt>
                         <dd id="mass">—</dd>
                     </div>
                     <div>
-                        <dt>Стоимость листа</dt>
+                        <dt>Стоимость</dt>
                         <dd id="cost">—</dd>
                     </div>
                 </dl>
-                <p class="note">Плотность стали принята равной 7 850 кг/м³.</p>
-            </section>
-        </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>
