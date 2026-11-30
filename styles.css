@@ -1,6 +1,7 @@
 :root {
+    --app-font: Arial, sans-serif;
     color-scheme: light;
-    font: 100%/1.45 Bahnschrift, "Trebuchet MS", sans-serif;
+    font: 100%/1.45 var(--app-font);
     color: #23322a;
     background: #e2e8e2;
     --paper: #f7f8f2;
@@ -62,7 +63,7 @@ form { padding: clamp(1rem, 4vw, 1.8rem); }
     border-radius: 0;
     color: inherit;
     background: #fff;
-    font: 1rem/1.3 Consolas, "Courier New", monospace;
+    font: 1rem/1.3 var(--app-font);
     text-align: right;
 }
 
@@ -139,7 +140,7 @@ button:hover { background: #305346; }
     padding: 0 .25rem;
     overflow: hidden;
     background: var(--green);
-    font: .9375rem/1.3 Consolas, "Courier New", monospace;
+    font: .9375rem/1.3 var(--app-font);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
