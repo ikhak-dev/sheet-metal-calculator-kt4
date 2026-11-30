@@ -5,6 +5,8 @@ const massOutput = document.querySelector("#mass");
 const costOutput = document.querySelector("#cost");
 const batchMassOutput = document.querySelector("#batch-mass");
 const batchCostOutput = document.querySelector("#batch-cost");
+const drawing = document.querySelector("#sheet-drawing");
+const drawingLabels = ["length", "width", "thickness"].map((name) => document.querySelector(`#drawing-${name}`));
 
 const massFormat = new Intl.NumberFormat("ru-RU", {
     style: "unit",
@@ -15,6 +17,7 @@ const costFormat = new Intl.NumberFormat("ru-RU", {
     style: "currency",
     currency: "RUB",
 });
+const dimensionFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 4 });
 
 function readDecimal(value) {
     const text = value.trim();
@@ -27,12 +30,25 @@ function showError(message, field) {
     costOutput.textContent = "—";
     batchMassOutput.textContent = "—";
     batchCostOutput.textContent = "—";
+    for (const label of drawingLabels) label.textContent = "—";
     error.textContent = message;
     error.hidden = false;
     if (field) {
         field.setAttribute("aria-invalid", "true");
         field.focus();
     }
+}
+
+function updateDrawing({ length, width, thickness }) {
+    const ratio = length / width;
+    const plateWidth = ratio >= 2 ? 256 : Math.max(28, 128 * ratio);
+    const plateHeight = ratio >= 2 ? Math.max(28, 256 / ratio) : 128;
+    drawing.style.setProperty("--plate-width", `${plateWidth}px`);
+    drawing.style.setProperty("--plate-height", `${plateHeight}px`);
+
+    [length, width, thickness].forEach((value, index) => {
+        drawingLabels[index].textContent = `${dimensionFormat.format(value)} мм`;
+    });
 }
 
 function updateResult() {
@@ -76,6 +92,7 @@ function updateResult() {
     costOutput.textContent = costFormat.format(cost);
     batchMassOutput.textContent = massFormat.format(batchMass);
     batchCostOutput.textContent = costFormat.format(batchCost);
+    updateDrawing(values);
 }
 
 form.addEventListener("submit", (event) => {
